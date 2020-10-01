@@ -9,6 +9,6 @@ En la página de selección de paquetes de instalación de MinGW, es necesario b
 
 Una vez instalados los paquetes, OpenMP puede ser utilizado libremente en todos los lenguajes que provee MinGW. 
 
-# Uso de OpenMP 
+# Uso de OpenMP
 
 La API de OpenMP contiene directivas útiles para la paralelización de procesos, permitiendo la concurrencia de instrucciones y mejorando la eficacia de los programas. 

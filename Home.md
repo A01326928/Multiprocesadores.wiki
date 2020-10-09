@@ -20,3 +20,17 @@ En el caso de C, toda implementación de la API se comienza con la siguiente sen
 # pragma omp
 ```
 Después de la llamada al módulo de OpenMP, se incluye la **directiva** específica para definir el comportamiento del código.
+
+Las directivas principales utilizadas son: 
+```C
+# pragma omp parallel
+```
+Indica que el código dentro de la directiva puede ser ejecutada por varios hilos.
+```C
+# pragma omp for
+```
+Define un equipo de hilos para manejar una o más fracciones de iteraciones de un ciclo delimitado por la directiva.
+```C
+# pragma omp section
+```
+Destaca las secciones que se deben ejecutar por un único hilo dentro la de ejecución paralela del código.

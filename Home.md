@@ -16,8 +16,7 @@ La API de OpenMP contiene directivas útiles para la paralelización de procesos
 ## Sintáxis y Directivas
 
 En el caso de C, toda implementación de la API se comienza con la siguiente sentencia:
-
 ```C
 # pragma omp
-
+```
 Después de la llamada al módulo de OpenMP, se incluye la **directiva** específica para definir el comportamiento del código.

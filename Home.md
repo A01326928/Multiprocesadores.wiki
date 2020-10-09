@@ -11,4 +11,13 @@ Una vez instalados los paquetes, OpenMP puede ser utilizado libremente en todos 
 
 # Uso de OpenMP
 
-La API de OpenMP contiene directivas útiles para la paralelización de procesos, permitiendo la concurrencia de instrucciones y mejorando la eficacia de los programas. 
+La API de OpenMP contiene directivas útiles para la paralelización de procesos, permitiendo la concurrencia de instrucciones y mejorando la eficacia de los programas. Dependiendo del constructor utilizado, el programa se comportará de la manera especificada.
+
+## Sintáxis y Directivas
+
+En el caso de C, toda implementación de la API se comienza con la siguiente sentencia:
+
+```C
+# pragma omp
+
+Después de la llamada al módulo de OpenMP, se incluye la **directiva** específica para definir el comportamiento del código.

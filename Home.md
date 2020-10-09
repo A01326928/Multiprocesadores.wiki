@@ -13,7 +13,7 @@ Una vez instalados los paquetes, OpenMP puede ser utilizado libremente en todos 
 
 La API de OpenMP contiene directivas útiles para la paralelización de procesos, permitiendo la concurrencia de instrucciones y mejorando la eficacia de los programas. Dependiendo del constructor utilizado, el programa se comportará de la manera especificada.
 
-## Sintáxis y Directivas
+## Sintáxis
 
 En el caso de C, toda implementación de la API se comienza con la siguiente sentencia:
 ```C
@@ -21,7 +21,7 @@ En el caso de C, toda implementación de la API se comienza con la siguiente sen
 ```
 Después de la llamada al módulo de OpenMP, se incluye la **directiva** específica para definir el comportamiento del código.
 
-Las directivas principales utilizadas son: 
+### Directivas 
 ```C
 # pragma omp parallel
 ```
@@ -34,3 +34,5 @@ Define un equipo de hilos para manejar una o más fracciones de iteraciones de u
 # pragma omp section
 ```
 Destaca las secciones que se deben ejecutar por un único hilo dentro la de ejecución paralela del código.
+
+Después de cada directiva, pueden seguir una o más **cláusulas** para especificar aún más la visibilidad, planificación o dependencias de los datos.

@@ -15,7 +15,15 @@ Independientemente de la forma de realizar la multiplicación, se debe generar u
     }
     x = x+1.0;
   }
- 
+```
+En este caso, se creo una matriz de 5 x 5, con cada fila corresponiendo a un entero del 0 al 4.
+```c
+0.00 0.00 0.00 0.00 0.00 
+1.00 1.00 1.00 1.00 1.00 
+2.00 2.00 2.00 2.00 2.00 
+3.00 3.00 3.00 3.00 3.00 
+4.00 4.00 4.00 4.00 4.00 
+``` 
 # Forma natural
 
 # Unrolled

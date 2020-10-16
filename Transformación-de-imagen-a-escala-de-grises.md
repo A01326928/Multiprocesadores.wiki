@@ -4,6 +4,7 @@ Para demostrar esta dependencia y su impacto en el resultado, se realizará el m
 
 La imagen utilizada en ambas pruebas está en formato .BMP y cuenta con un tamaño de 858 × 1080 pixeles.
 
+![sample_capture](https://user-images.githubusercontent.com/72100416/96293408-50d92180-0fb0-11eb-8795-395de86cb4e2.png)
 
 # Sin malloc
 

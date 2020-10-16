@@ -43,3 +43,58 @@ El archivo de salida puede encontrarse en el explorador de archivos bajo el nomb
 ![sinmalloc](https://user-images.githubusercontent.com/72100416/96295568-96e3b480-0fb3-11eb-9fa1-bd27334c7d95.png)
 
 # Con malloc
+
+Para mejorar la calidad de la imagen se puede reservar memoria del sistema y trabajar con cada pixel en estas localidades. Para mejorar aún más la calidad, se optó por paralelizar el proceso.
+
+Los pasos iniciales son los mismos. A excepción de las llamadas a ```malloc``` para los archivos de entrada y salida:
+
+```c
+unsigned char *input, *output;
+input = (unsigned char*)malloc(NUM_PIXELS*3*sizeof(unsigned char));
+output = (unsigned char*)malloc(NUM_PIXELS*3*sizeof(unsigned char));
+``` 
+Cada pixel de la imagen se asigna a una localidad de memoria a partir del apuntador correspondiente.
+
+```c
+int j = 0;
+
+while(!feof(image)){
+*(input + j) = fgetc(image);
+j++;
+}
+```
+Y se realiza la misma operación anterior pero ahora referenciando directamente las localidades de memoria en las que se encuentra cada pixel. Estas operaciones están utilizando las directivas de la librería OpenMP para eficientar el proceso. 
+
+```c
+#pragma omp parallel
+{
+  #pragma omp for ordered
+  for(int i = 0; i < NUM_PIXELS*3; i += 3){
+    r = *(input + i);
+    g = *(input + i + 1);
+    b = *(input + i + 2);
+
+    unsigned char pixel = 0.21*r + 0.72*g + 0.07*b;
+    #pragma omp ordered
+    {
+      *(output + i) = pixel;
+      *(output + i + 1) = pixel;
+      *(output + i + 2) = pixel;
+    }
+  }
+}
+```
+Finalmente, se copian los pixeles resultantes a la imagen de salida, se liberan las localidades de memoria reservadas y se cierran los archivos. 
+
+```c
+for(int i = 0; i < NUM_PIXELS*3; i++){
+  fputc(*(output + i), outputImage);
+}
+
+free(input);
+free(output);
+fclose(image);
+fclose(outputImage);
+```
+
+De igual manera, la imagen resultante puede encontrarse en el explorador de archivos. 

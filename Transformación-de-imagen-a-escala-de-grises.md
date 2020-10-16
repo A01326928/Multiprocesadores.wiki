@@ -40,5 +40,6 @@ fclose(outputImage);
 ```
 El archivo de salida puede encontrarse en el explorador de archivos bajo el nombre que se le dió al inicializar el apuntador. 
 
+![sinmalloc](https://user-images.githubusercontent.com/72100416/96295568-96e3b480-0fb3-11eb-9fa1-bd27334c7d95.png)
 
 # Con malloc

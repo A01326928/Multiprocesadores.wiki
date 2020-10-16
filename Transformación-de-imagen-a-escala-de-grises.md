@@ -7,5 +7,38 @@ La imagen utilizada en ambas pruebas está en formato .BMP y cuenta con un tama�
 ![sample_capture](https://user-images.githubusercontent.com/72100416/96293408-50d92180-0fb0-11eb-8795-395de86cb4e2.png)
 
 # Sin malloc
+Se deben declarar e inicializar los apuntadores a archivo de entrada y salida del programa y se debe copiar la cabecera de la imagen original a la imagen de salida. 
+
+```c
+FILE *image, *outputImage;
+image = fopen("sample.bmp","rb");
+outputImage = fopen("img2_dd.bmp","wb");
+
+for(int i = 0; i < 54; i++) fputc(fgetc(image), outputImage);
+```
+A continuación, cada pixel de la imagen se debe descomponer en sus componentes RGB y cada uno de estos se multiplica por un coeficiente para convertirlos a una escala de gris apropiada. Los componentes resultantes se envían a sus posiciones correspondientes de la imagen de salida.
+
+```c
+unsigned char r, g, b;
+
+while(!feof(image)){
+  r = fgetc(image);
+  g = fgetc(image);
+  b = fgetc(image);
+
+  unsigned char pixel = 0.21*r + 0.72*g + 0.07*b;
+  fputc(pixel, outputImage);
+  fputc(pixel, outputImage);
+  fputc(pixel, outputImage);
+}
+```
+Finalmente, se cierran los archivos de entrada y salida. 
+
+```c
+fclose(image);
+fclose(outputImage);
+```
+El archivo de salida puede encontrarse en el explorador de archivos bajo el nombre que se le dió al inicializar el apuntador. 
+
 
 # Con malloc

@@ -98,3 +98,6 @@ fclose(outputImage);
 ```
 
 De igual manera, la imagen resultante puede encontrarse en el explorador de archivos. 
+
+**Nota: la calidad de la imagen no se aprecia bien en GitHub debido a que no permite archivos .BMP en las wikis.**
+![conmalloc](https://user-images.githubusercontent.com/72100416/96298029-66057e80-0fb7-11eb-8908-dd5bf00c17da.png)
